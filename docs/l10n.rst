@@ -102,27 +102,9 @@ Master is tagged and pushed to stage weekly at around 9am PST every Tuesday.
 The code is released to production every Thursday. The push generally starts
 around 9am PST.
 
-Debug locales
--------------
-
-There are two debug locales generated from the English keys. These can be
-useful to detect strings that are not marked for extraction.
-
-The debug locales are called ``dbl`` (Debug left to right) and ``dbr``
-(Debug right to left). The tool used to build these is called `potools`_
-and it is both HTML and placeholder aware, to provide more accurate
-simulated localizations.
-
-To access a debug locale simply replace the current locale in the url of the
-page you are on.
-
-E.g: ``https://addons-dev.allizom.org/en-US/firefox/`` becomes
-``https://addons-dev.allizom.org/dbr/firefox/``.
-
 
 .. _`dev`: https://addons-dev.allizom.org/
 .. _`stage`: https://addons.allizom.org/
-.. _`potools`: https://github.com/mozilla/potools/
 .. _`Pontoon`: https://pontoon.mozilla.org/
 .. _`addons-server on Pontoon`: https://pontoon.mozilla.org/projects/amo/info/
 .. _`addons-frontend on Pontoon`: https://pontoon.mozilla.org/projects/amo-frontend/info/

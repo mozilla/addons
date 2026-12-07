@@ -69,8 +69,8 @@ blog-utils
   [Tag Services](./push_duty/tag-services.md).
 
 olympia
-  An old name for `addons-server`. It still appears in some places, such
-  as the `olympia-prod` project in {term}`Sentry`. Before that, the project was
+  An old name for `addons-server`. It is still the name of the base Python
+  module inside the `addons-server` codebase. Before that, the project was
   called *zamboni*, and before that *remora*.
 ```
 
@@ -100,7 +100,7 @@ See [Push Duty](./push_duty/index.md) for the whole process.
 
 ```{glossary}
 ArgoCD
-  The tool used to deploy to {term}`prod`. See
+  The tool used to deploy to {term}`dev`, {term}`stage` and {term}`prod`. See
   [Releasing AMO](./push_duty/release-docs.md).
 
 Cherry-pick
@@ -173,21 +173,12 @@ Sentry
 See [Localization](./l10n.rst).
 
 ```{glossary}
-dbr
-  The two debug locales, generated from the English strings: `dbl` reads left
-  to right and `dbr` reads right to left. Use them to find strings that are not
-  marked for extraction, by replacing the locale in a URL (`/en-US/` becomes
-  `/dbr/`).
-
 l10n
   Localization: "l", ten letters, "n".
 
 Pontoon
   Mozilla's translation platform, at pontoon.mozilla.org. Both
   `addons-server` and `addons-frontend` are translated there.
-
-potools
-  The tool that builds the debug locales. See {term}`dbr`.
 
 String extraction
   Collecting newly added text from the code so that it can be translated in
