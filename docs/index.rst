@@ -19,6 +19,7 @@ Contents:
    push_duty/index.md
    ux/index.rst
    random/index.rst
+   glossary.md
 
 Filing bugs:
 
