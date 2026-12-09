@@ -9,7 +9,7 @@ updates:
   groups:
     ssdlc-actions:
       patterns:
-        - "mozilla/ssdlc-actions/*"    
+        - "mozilla/ssdlc-actions/*"
   cooldown:
     default-days: 7
   open-pull-requests-limit: 99
@@ -24,6 +24,15 @@ updates:
   directory: "/requirements"
   schedule:
     interval: daily
+  groups:
+    docs:
+      patterns:
+        - "Sphinx"
+        - "readthedocs-sphinx-*"
+        - "myst-parser"
+        - "sphinx-*"
+        - "sphinxcontrib-*"
+        - "docutils"
   cooldown:
     default-days: 7
   open-pull-requests-limit: 99
