@@ -24,6 +24,7 @@ the same one used by [fxa][] and other Mozilla projects; that choice is [ADR
 | ------------------------------------------------- | --------------------------------- | -------- |
 | [0001](0001-use-architecture-decision-records.md) | Use architecture decision records | accepted |
 | [0002](0002-use-madr-format.md)                   | Use the MADR format               | accepted |
+| [0003](0003-name-the-default-branch-main.md)      | Name the default branch `main`    | accepted |
 
 ## When to write one
 
