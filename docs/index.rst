@@ -20,6 +20,7 @@ Contents:
    ux/index.rst
    random/index.rst
    glossary.md
+   adr/README.md
 
 Filing bugs:
 
