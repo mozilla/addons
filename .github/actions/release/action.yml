@@ -19,11 +19,21 @@ inputs:
   github_token:
     required: true
     description: The GitHub token
+  tag_prefix:
+    required: false
+    default: ''
+    description: >
+      A prefix for the tag (and title) of the release, e.g., "blog-utils-" to
+      get the "blog-utils-1.2.3" tag for the version 1.2.3. Useful when a
+      repository releases more than one thing.
 
 outputs:
   version:
-    description: The version of the draft release
+    description: The version of the draft release, without the tag prefix
     value: ${{ steps.release.outputs.version }}
+  tag:
+    description: The tag of the draft release, i.e., the prefix and the version
+    value: ${{ steps.release.outputs.tag }}
   url:
     description: The URL of the draft release
     value: ${{ steps.release.outputs.url }}
@@ -39,6 +49,7 @@ runs:
         GH_REPO: ${{ inputs.repo }}
         sha: ${{ inputs.sha }}
         pr: ${{ inputs.pr }}
+        tag_prefix: ${{ inputs.tag_prefix }}
       run: |
         set -o pipefail
 
@@ -60,6 +71,8 @@ runs:
           exit 1
         fi
 
+        tag="${tag_prefix}${version}"
+
         # The notes are the description of the squash-merge commit, i.e., the
         # notes someone confirmed when merging, even when the release branch
         # ended up with more than one commit. A "real" merge commit has no
@@ -73,21 +86,22 @@ runs:
 
         if [ -z "$notes" ]; then
           echo "::warning::no release notes found in the merge commit, generating them instead."
-          gh release create "$version" --draft --target "$sha" --title "$version" --generate-notes
+          gh release create "$tag" --draft --target "$sha" --title "$tag" --generate-notes
         else
-          printf '%s' "$notes" | gh release create "$version" --draft --target "$sha" --title "$version" --notes-file -
+          printf '%s' "$notes" | gh release create "$tag" --draft --target "$sha" --title "$tag" --notes-file -
         fi
 
-        url=$(gh release view "$version" --json url --jq .url)
+        url=$(gh release view "$tag" --json url --jq .url)
 
         echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "tag=$tag" >> "$GITHUB_OUTPUT"
         echo "url=$url" >> "$GITHUB_OUTPUT"
         cat "$GITHUB_OUTPUT"
 
         body=$(printf '%s\n' \
-          "**The draft release for \`$version\` is ready!**" \
+          "**The draft release for \`$tag\` is ready!**" \
           "" \
-          "Nothing has been released yet. The next step is to publish this draft release in order to create the \`$version\` tag (which will automatically publish the package): $url" \
+          "Nothing has been released yet. The next step is to publish this draft release in order to create the \`$tag\` tag (which will automatically publish the package): $url" \
           "" \
           "---" \
           "" \

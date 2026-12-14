@@ -38,7 +38,11 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-All four inputs are required. Outputs: `version` and `url`.
+The `repo`, `sha`, `pr` and `github_token` inputs are required. The optional
+`tag_prefix` input is prepended to the version to get the tag and the title of
+the release, e.g., `tag_prefix: blog-utils-` gives `blog-utils-1.2.3` (the
+`releases/*` branch filter can match it too, e.g., `releases/blog-utils-*`).
+Outputs: `version` (without the prefix), `tag` and `url`.
 
 ## Release process
 
