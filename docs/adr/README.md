@@ -27,6 +27,7 @@ the same one used by [fxa][] and other Mozilla projects; that choice is [ADR
 | [0003](0003-name-the-default-branch-main.md)      | Name the default branch `main`    | accepted |
 | [0004](0004-use-github-actions-for-ci.md)         | Use GitHub Actions for CI         | accepted |
 | [0005](0005-use-trusted-publishing-for-npm.md)    | Use trusted publishing for npm    | accepted |
+| [0006](0006-use-fluent-for-pinguino-l10n.md)      | Use fluent for new devhub l10n    | accepted |
 
 ## When to write one
 
